@@ -1,342 +1,174 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>طلب فاتورة ضريبية - Orange Bed & Bath</title>
-    <style>
-        @import url('https://script.google.com/macros/s/AKfycbwGbFDV_XcsXYquLQbnYrwY0D-VlLb29kFev9ZmHlfaJWG2H4euQ3wyTq833l56DjmAkw/exec');
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172331">
+  <meta name="description" content="شرح استخراج الفاتورة الضريبية من جدول البضاعة.">
+  <title>شرح الفاتورة الضريبية | Orange Bed & Bath</title>
+  <style>
+    :root {
+      --orange: #fe7900;
+      --navy: #172331;
+      --paper: #f6f7f8;
+      --white: #ffffff;
+      --ink: #1d2732;
+      --muted: #667483;
+      --line: #e3e7eb;
+    }
 
-        :root {
-            --primary: #FF7F00;
-            /* Orange color */
-            --primary-dark: #cc6600;
-            --bg: #f5f7fa;
-            --white: #ffffff;
-            --text: #333333;
-            --border: #e2e8f0;
-            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-        }
+    * {
+      box-sizing: border-box;
+    }
 
-        body {
-            font-family: 'Tajawal', sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Tahoma, "Segoe UI", sans-serif;
+      line-height: 1.75;
+    }
 
-        .container {
-            background-color: var(--white);
-            width: 100%;
-            max-width: 480px;
-            padding: 40px;
-            border-radius: 16px;
-            box-shadow: var(--shadow);
-            border-top: 6px solid var(--primary);
-        }
+    header {
+      border-bottom: 4px solid var(--orange);
+      background: var(--navy);
+    }
 
-        .header {
-            text-align: center;
-            margin-bottom: 32px;
-        }
+    .brand,
+    main {
+      width: min(940px, calc(100% - 32px));
+      margin-inline: auto;
+    }
 
-        .header img {
-            width: 80px;
-            margin-bottom: 16px;
-        }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 76px;
+      color: var(--white);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
 
-        .header h1 {
-            font-size: 24px;
-            font-weight: 700;
-            margin: 0;
-            color: var(--text);
-        }
+    .brand img {
+      width: 62px;
+      height: 48px;
+      object-fit: contain;
+    }
 
-        .header p {
-            color: #666;
-            margin-top: 8px;
-            font-size: 14px;
-        }
+    main {
+      padding: 52px 0 64px;
+    }
 
-        .form-group {
-            margin-bottom: 20px;
-        }
+    h1 {
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.25;
+    }
 
-        label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 500;
-            font-size: 15px;
-        }
+    .intro {
+      max-width: 760px;
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
 
-        select,
-        input {
-            width: 100%;
-            padding: 12px 16px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            font-family: inherit;
-            font-size: 15px;
-            transition: all 0.3s ease;
-            box-sizing: border-box;
-            /* Important for padding */
-        }
+    .notice {
+      margin: 28px 0;
+      padding: 17px 20px;
+      color: #713500;
+      background: #fff0df;
+      border-right: 6px solid var(--orange);
+      border-radius: 9px;
+      font-size: 1rem;
+    }
 
-        select:focus,
-        input:focus {
-            outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(255, 127, 0, 0.1);
-        }
+    .video-wrap {
+      padding: 9px;
+      background: var(--navy);
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(23, 35, 49, 0.18);
+    }
 
-        button {
-            width: 100%;
-            background-color: var(--primary);
-            color: white;
-            border: none;
-            padding: 14px;
-            font-size: 16px;
-            font-weight: 700;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: background-color 0.2s;
-            margin-top: 10px;
-        }
+    video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      background: #0f1924;
+      border-radius: 9px;
+    }
 
-        button:hover {
-            background-color: var(--primary-dark);
-        }
+    video:focus-visible {
+      outline: 4px solid rgba(254, 121, 0, 0.35);
+      outline-offset: 4px;
+    }
 
-        button:disabled {
-            background-color: #ccc;
-            cursor: not-allowed;
-        }
+    .footer-note {
+      margin: 22px 0 0;
+      padding-top: 18px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      text-align: center;
+      font-size: 0.86rem;
+    }
 
-        .alert {
-            padding: 16px;
-            border-radius: 8px;
-            margin-top: 20px;
-            display: none;
-            font-size: 14px;
-            text-align: center;
-        }
+    @media (max-width: 560px) {
+      .brand,
+      main {
+        width: min(100% - 22px, 940px);
+      }
 
-        .alert-success {
-            background-color: #ecfdf5;
-            color: #065f46;
-            border: 1px solid #a7f3d0;
-        }
+      main {
+        padding: 34px 0 44px;
+      }
 
-        .alert-error {
-            background-color: #fef2f2;
-            color: #991b1b;
-            border: 1px solid #fecaca;
-        }
+      h1 {
+        font-size: 2rem;
+      }
 
-        /* Loading spinner */
-        .spinner {
-            display: none;
-            width: 20px;
-            height: 20px;
-            border: 3px solid #ffffff;
-            border-radius: 50%;
-            border-top-color: transparent;
-            animation: spin 1s linear infinite;
-            margin: 0 auto;
-        }
+      .intro {
+        font-size: 0.94rem;
+      }
 
-        @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
-        }
-    </style>
+      .notice {
+        margin: 22px 0;
+        padding: 14px 16px;
+        font-size: 0.92rem;
+      }
+
+      .video-wrap {
+        padding: 5px;
+        border-radius: 11px;
+      }
+    }
+  </style>
 </head>
-
 <body>
+  <header>
+    <div class="brand">
+      <img src="assets/orange-logo.png" alt="شعار Orange Bed & Bath">
+      <span>Orange Bed & Bath</span>
+    </div>
+  </header>
 
-    <div class="container">
-        <div class="header">
-            <!-- Placeholder for Logo if needed, works without it -->
-            <h1>طلب فاتورة ضريبية</h1>
-            <p>يرجى تعبئة البيانات بدقة لضمان إصدار الفاتورة</p>
-        </div>
+  <main>
+    <h1>شرح استخراج الفاتورة الضريبية</h1>
+    <p class="intro">
+      افتح جدول البضاعة واضغط «فاتورة ضريبية». اسم الشركة والرقم الضريبي إجباريان، والعنوان اختياري.
+    </p>
 
-        <form id="invoiceForm">
-            <div class="form-group">
-                <label for="outlet">اسم المعرض</label>
-                <select id="outlet" required>
-                    <option value="" disabled selected>اختر المعرض...</option>
-                    <option value="04-Andalos Mall">04-Andalos Mall</option>
-                    <option value="05-Haifa Mall">05-Haifa Mall</option>
-                    <option value="06-Red Sea Mall">06-Red Sea Mall</option>
-                    <option value="07-Arab Mall">07-Arab Mall</option>
-                    <option value="08-Makkah Mall">08-Makkah Mall</option>
-                    <option value="09-Al-Salam Mall">09-Al-Salam Mall</option>
-                    <option value="11-Jouri Mall">11-Jouri Mall</option>
-                    <option value="12-Al_Hamra Mall">12-Al_Hamra Mall</option>
-                    <option value="13-Al-Yasmin Mall">13-Al-Yasmin Mall</option>
-                    <option value="14-Al Kamal Mall">14-Al Kamal Mall</option>
-                    <option value="15-Riyadh Othaim Mall">15-Riyadh Othaim Mall</option>
-                    <option value="16-Ehsa Othaim Mall">16-Ehsa Othaim Mall</option>
-                    <option value="17-Arar Othaim Mall">17-Arar Othaim Mall</option>
-                    <option value="18-Al_Khayyat Center">18-Al_Khayyat Center</option>
-                    <option value="19-Hail Othaim Mall">19-Hail Othaim Mall</option>
-                    <option value="20-Sitten Street Makkah">20-Sitten Street Makkah</option>
-                    <option value="21-Abha Al_Rashid Mall New">21-Abha Al_Rashid Mall New</option>
-                    <option value="22-Tabuk Park">22-Tabuk Park</option>
-                    <option value="23-Alia Mall Madinah">23-Alia Mall Madinah</option>
-                    <option value="24-Yanbu Dana Mall">24-Yanbu Dana Mall</option>
-                    <option value="25-Rabwa Othaim Mall">25-Rabwa Othaim Mall</option>
-                    <option value="26-Al-Noor Mall Madinah">26-Al-Noor Mall Madinah</option>
-                    <option value="27-Dhahran Mall khobar">27-Dhahran Mall khobar</option>
-                    <option value="28-Al Nakheel Mall Dammam">28-Al Nakheel Mall Dammam</option>
-                    <option value="29-Al Nakheel Mall Riyadh">29-Al Nakheel Mall Riyadh</option>
-                    <option value="30-Tala Mall Riyadh">30-Tala Mall Riyadh</option>
-                    <option value="32-Atyaf Mall Riyadh">32-Atyaf Mall Riyadh</option>
-                    <option value="36-Al jubail Mall">36-Al jubail Mall</option>
-                    <option value="38-Al_Riyadh Park">38-Al_Riyadh Park</option>
-                    <option value="39-Salam Mall Riyadh">39-Salam Mall Riyadh</option>
-                    <option value="40-Hayat Mall Riyad">40-Hayat Mall Riyad</option>
-                    <option value="42-Dareen Mall Dammam">42-Dareen Mall Dammam</option>
-                    <option value="43-Mujan Park">43-Mujan Park</option>
-                    <option value="44-Al-Jouf Center">44-Al-Jouf Center</option>
-                    <option value="45- Riyadh Gallery Mall">45- Riyadh Gallery Mall</option>
-                    <option value="46-Khaleej Mall Riyadh">46-Khaleej Mall Riyadh</option>
-                    <option value="47-Al-Nakheel Plaza">47-Al-Nakheel Plaza</option>
-                    <option value="48 - Jeddah Park">48 - Jeddah Park</option>
-                    <option value="49-AlAhsa Mall">49-AlAhsa Mall</option>
-                    <option value="50-Meem Plaza Riyadh">50-Meem Plaza Riyadh</option>
-                    <option value="51-Park Avenue Riyadh">51-Park Avenue Riyadh</option>
-                    <option value="52-Al_Baha Mall">52-Al_Baha Mall</option>
-                    <option value="53-Al Basateen Mall">53-Al Basateen Mall</option>
-                    <option value="54-THE VILLAGE">54-THE VILLAGE</option>
-                    <option value="55- Jabl Omar">55- Jabl Omar</option>
-                    <option value="56- Aziz Mall 2">56- Aziz Mall 2</option>
-                    <option value="57-Sauq7">57-Sauq7</option>
-                    <option value="Orange Website">Orange Website</option>
-                    <option value="1114-Malgha Mall">1114-Malgha Mall</option>
-                    <option value="1115-Alrabie Mall">1115-Alrabie Mall</option>
-                    <option value="1906-LAVANDA PARK">1906-LAVANDA PARK</option>
+    <p class="notice"><strong>ملاحظة مهمة:</strong> فواتير اليوم تظهر في النظام في اليوم التالي.</p>
 
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="invoiceNumber">رقم الفاتورة (Invoice ID)</label>
-                <input type="text" id="invoiceNumber" placeholder="مثال: S-00100" required>
-            </div>
-
-            <div class="form-group">
-                <label for="companyName">اسم الشركة (العميل)</label>
-                <input type="text" id="companyName" placeholder="اسم الشركة كما في السجل" required>
-            </div>
-
-            <div class="form-group">
-                <label for="vat">الرقم الضريبي</label>
-                <input type="number" id="vat" placeholder="15 رقم" required>
-            </div>
-
-                   <div class="form-group">
-                        <label for="nationalAddress">العنوان الوطني للعميل</label>
-                        <input type="text" id="nationalAddress" placeholder="مثال: حي... شارع... ..." required>
-                   </div>
-
-
-            <button type="submit" id="submitBtn">
-                <span id="btnText">إرسال الطلب</span>
-                <div class="spinner" id="spinner"></div>
-            </button>
-        </form>
-
-        <div id="successMessage" class="alert alert-success">
-            تم إرسال الطلب بنجاح! سيتم معالجته قريباً.
-        </div>
-
-        <div id="errorMessage" class="alert alert-error">
-            حدث خطأ أثناء الإرسال. يرجى المحاولة مرة أخرى.
-        </div>
+    <div class="video-wrap">
+      <video controls playsinline preload="metadata" poster="assets/video-poster.png">
+        <source src="assets/orange-tax-invoice-table-v3.mp4" type="video/mp4">
+        متصفحك لا يدعم تشغيل الفيديو.
+      </video>
     </div>
 
-    <script>
-        // ==========================================
-        // CONFIGURATION
-        // ==========================================
-        // ⚠️ استبدل الرابط أدناه برابط الـ Web App الخاص بك بعد النشر
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwGbFDV_XcsXYquLQbnYrwY0D-VlLb29kFev9ZmHlfaJWG2H4euQ3wyTq833l56DjmAkw/exec';
-        // ==========================================
-
-        document.getElementById('invoiceForm').addEventListener('submit', function (e) {
-            e.preventDefault();
-
-            if (SCRIPT_URL === 'PASTE_YOUR_WEB_APP_URL_HERE') {
-                alert('خطأ: لم يتم وضع رابط Web App في الكود. تواصل مع الدعم الفني.');
-                return;
-            }
-
-            const btn = document.getElementById('submitBtn');
-            const btnText = document.getElementById('btnText');
-            const spinner = document.getElementById('spinner');
-            const successMsg = document.getElementById('successMessage');
-            const errorMsg = document.getElementById('errorMessage');
-
-            // Reset UI
-            successMsg.style.display = 'none';
-            errorMsg.style.display = 'none';
-            btn.disabled = true;
-            btnText.style.display = 'none';
-            spinner.style.display = 'block';
-
-            // Data
-            const formData = new FormData();
-            formData.append('outlet', document.getElementById('outlet').value);
-            formData.append('invoiceNumber', document.getElementById('invoiceNumber').value);
-            formData.append('companyName', document.getElementById('companyName').value);
-            formData.append('vat', document.getElementById('vat').value);
-                     formData.append('nationalAddress', document.getElementById('nationalAddress').value);
-
-            
-
-
-            fetch(SCRIPT_URL, {
-                method: 'POST',
-                body: formData
-            })
-
-                             .then(async response => {
-                               const text = await response.text();
-                               console.log("RAW RESPONSE:", text);
-                               return JSON.parse(text);
-                           })
-
-
-                .then(data => {
-                    if (data.status === 'success') {
-                        successMsg.style.display = 'block';
-                        document.getElementById('invoiceForm').reset();
-                    } else {
-                        throw new Error('Server returned error');
-                    }
-                })
-                .catch(error => {
-                    console.error('Error:', error);
-                    errorMsg.style.display = 'block';
-                    errorMsg.textContent = 'حدث خطأ: ' + error.message;
-                })
-                .finally(() => {
-                    btn.disabled = false;
-                    btnText.style.display = 'inline';
-                    spinner.style.display = 'none';
-                });
-        });
-    </script>
+    <p class="footer-note">هذه الصفحة للشرح فقط، واستخراج الفاتورة يتم من داخل جدول البضاعة.</p>
+  </main>
 </body>
-
 </html>
-
